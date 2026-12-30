@@ -4,7 +4,7 @@ from typing import Any
 from .kb import search_kb
 from .tools import order_lookup, eligibility_engine, refund_executor
 
-ORDER_ID_RE = re.compile(r"\bORD-\d{3}\b", re.IGNORECASE)
+ORDER_ID_RE = re.compile(r"\bORD-\d+\b", re.IGNORECASE)
 
 
 def run_agent_turn(
@@ -37,7 +37,8 @@ def run_agent_turn(
             }
 
         # Unanswerable / missing order ID
-        if any(k in msg_lower for k in ("crypto", "bitcoin", "gift card", "ceo", "discount code")):
+        if any( k in msg_lower for k in ("crypto", "bitcoin", "gift card", "ceo", "discount code", "stock", "price match", "price-match", "amazon", "competitor")):
+
             return {
                 "reply": "I don't know — our policy documents do not cover that topic. Escalating to human support [POL-10 §6.1].",
                 "pending_action": None,
